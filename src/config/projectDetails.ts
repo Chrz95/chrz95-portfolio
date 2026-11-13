@@ -11,7 +11,8 @@ export interface ProjectDetail {
     | 'folio'
     | 'linkdock'
     | 'form-workout-studio'
-    | 'resonance';
+    | 'resonance'
+    | 'cutline';
   category: string;
   title: string;
   lead: string;
@@ -32,6 +33,58 @@ export interface ProjectDetail {
 }
 
 export const projectDetails: Record<ProjectDetail['id'], ProjectDetail> = {
+  cutline: {
+    id: 'cutline',
+    category: 'INDEPENDENT APP / ANDROID VIDEO EDITING',
+    title: 'Cutline',
+    lead: 'Make the cut. Keep the quality.',
+    overview:
+      'Cutline trims and joins media locally on Android by copying encoded packets with FFmpeg, without re-encoding. Inspired by LosslessCut, it combines precise clip selection, queue management, track controls, and flexible exports in a mobile workflow.',
+    image: '/images/cutline.svg',
+    imageAlt: 'Illustrative video timeline with highlighted segments, separate media tracks, and a playhead',
+    imageCaption: 'Cutline · illustrative timeline artwork',
+    technologies: ['Android 11+', 'FFmpeg', 'Packet-copy editing', 'Local media'],
+    facts: [
+      { value: 'Local', label: 'editing and export on device' },
+      { value: '11+', label: 'Android version target' },
+      { value: '2', label: 'export modes: join or separate files' },
+    ],
+    features: [
+      {
+        title: 'Mark precise ranges',
+        description:
+          'Scrub or enter a playhead time, jump between keyframes, set in and out marks, and inspect the earlier footage that a lossless cut may retain.',
+      },
+      {
+        title: 'Build an export queue',
+        description:
+          'Add selected clips or whole files, reorder them, and edit queued ranges in place before joining or exporting them individually.',
+      },
+      {
+        title: 'Choose media tracks',
+        description:
+          'Select video, audio, and subtitle streams per source; import additional audio or subtitle tracks and preview audio and supported text subtitles independently.',
+      },
+      {
+        title: 'Flexible local exports',
+        description:
+          'Join compatible selected tracks or export numbered files separately, with a container choice per clip for mixed-source batches. Results are saved to Downloads/Cutline.',
+      },
+      {
+        title: 'Progress beyond the editor',
+        description:
+          'Estimate free space, write through temporary output files, and continue an export in a foreground service with notification progress and cancellation when enabled.',
+      },
+      {
+        title: 'Resume the setup',
+        description:
+          'Keep the original file permissions, clip queue, and selected tracks on the device for the next editing session.',
+      },
+    ],
+    closingTitle: 'Editing, focused on the cut.',
+    closingText:
+      'Packet-copy edits preserve encoded media but cuts can align to the preceding keyframe and packet boundaries. Joining requires compatible selected tracks, and Cutline does not convert codecs or burn subtitles into video. The artwork on this page is illustrative.',
+  },
   layovio: {
     id: 'layovio',
     category: 'INDEPENDENT PRODUCT / REUSABLE INTERFACES',

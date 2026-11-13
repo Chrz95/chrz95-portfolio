@@ -25,6 +25,7 @@ export default defineConfig({
           new URL('./projects/form-workout-studio/index.html', import.meta.url),
         ),
         resonance: fileURLToPath(new URL('./projects/resonance/index.html', import.meta.url)),
+        cutline: fileURLToPath(new URL('./projects/cutline/index.html', import.meta.url)),
       },
     },
   },

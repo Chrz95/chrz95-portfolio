@@ -118,6 +118,18 @@ export const portfolio: PortfolioData = {
       detailsUrl: '/projects/resonance/',
     },
     {
+      id: 'cutline',
+      eyebrow: 'Independent app / Android video editing',
+      title: 'Cutline',
+      description:
+        'An Android media cutter and joiner inspired by LosslessCut. Trim around keyframes, queue clips, choose tracks, and export locally without re-encoding.',
+      image: '/images/cutline.svg',
+      imageAlt: 'Illustrative Cutline timeline with selected clips, a playhead, and separate media tracks',
+      tags: ['Android', 'FFmpeg', 'Video editing'],
+      outcomes: ['Packet-copy cuts and joins', 'Track selection and batch exports'],
+      detailsUrl: '/projects/cutline/',
+    },
+    {
       id: 'daytandem',
       eyebrow: 'Independent product / Scheduling & operations',
       title: 'DayTandem',

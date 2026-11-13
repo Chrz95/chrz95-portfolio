@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-label="Illustration of Cutline video editing timeline with selected clips and media tracks">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0c172a"/><stop offset="1" stop-color="#243b61"/></linearGradient>
+    <linearGradient id="frame" x2="1" y2="1"><stop stop-color="#4377b5"/><stop offset="1" stop-color="#172b50"/></linearGradient>
+    <linearGradient id="clip" x2="1" y2="0"><stop stop-color="#30cfba"/><stop offset="1" stop-color="#66afea"/></linearGradient>
+    <filter id="shadow"><feDropShadow dx="0" dy="22" stdDeviation="27" flood-color="#020817" flood-opacity=".42"/></filter>
+  </defs>
+  <rect width="960" height="600" fill="url(#bg)"/>
+  <circle cx="876" cy="98" r="230" fill="#54b9e8" opacity=".08"/>
+  <circle cx="82" cy="582" r="280" fill="#3bd6ba" opacity=".07"/>
+  <g filter="url(#shadow)">
+    <rect x="90" y="62" width="780" height="472" rx="22" fill="#101c31" stroke="#51647d" stroke-opacity=".65"/>
+    <path d="M90 84a22 22 0 0 1 22-22h736a22 22 0 0 1 22 22v31H90z" fill="#1d2d47"/>
+    <circle cx="121" cy="88" r="5" fill="#fb8889"/><circle cx="140" cy="88" r="5" fill="#f6c668"/><circle cx="159" cy="88" r="5" fill="#59d4b7"/>
+    <text x="480" y="94" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="#dae8f4">CUTLINE</text>
+    <rect x="111" y="133" width="738" height="211" rx="12" fill="url(#frame)"/>
+    <path d="M111 292c85-59 169-61 243-97 101-49 182-4 266 32 75 33 129-17 229-38v155H111z" fill="#122744" opacity=".78"/>
+    <circle cx="664" cy="189" r="46" fill="#f2d7ad" opacity=".65"/>
+    <path d="M111 316c153-66 222 13 363-33 113-37 219 7 375-22v83H111z" fill="#0e2039" opacity=".85"/>
+    <circle cx="480" cy="234" r="27" fill="#102039" opacity=".66" stroke="#d6eaf5" stroke-opacity=".65"/>
+    <path d="m474 220 19 14-19 14z" fill="#eaf9ff"/>
+    <rect x="112" y="360" width="736" height="151" rx="10" fill="#182740"/>
+    <g fill="#a8bfd2" font-family="Arial,sans-serif" font-size="12"><text x="126" y="381">00:00</text><text x="289" y="381">00:15</text><text x="452" y="381">00:30</text><text x="615" y="381">00:45</text><text x="777" y="381">01:00</text></g>
+    <g stroke="#60758b" stroke-opacity=".55"><path d="M144 387v8m163-8v8m163-8v8m163-8v8m163-8v8"/></g>
+    <rect x="126" y="402" width="706" height="42" rx="7" fill="#314d70"/>
+    <path d="M132 420c20-23 39 25 59-2s40 13 59-3 41 23 63-1 37 12 59-1 34 14 56 2 39 17 58-2 41 15 59-1 41 18 62 2 34 13 56-1 43 20 72-1 41 19 57-2" fill="none" stroke="#8ab5d7" stroke-width="2" opacity=".7"/>
+    <rect x="280" y="402" width="382" height="42" rx="5" fill="url(#clip)" opacity=".57"/>
+    <rect x="280" y="402" width="4" height="42" rx="2" fill="#baffeb"/><rect x="658" y="402" width="4" height="42" rx="2" fill="#baffeb"/>
+    <rect x="126" y="454" width="706" height="24" rx="5" fill="#284064"/>
+    <path d="M143 467h16l5-6 7 12 6-10 8 5h20l8-7 6 11 7-7 10 3h36l6-7 7 13 7-8 12 2h34l8-6 7 11 9-8 11 4h28l8-8 8 13 7-8 10 2h25l7-7 9 12 7-7 10 2h36l7-5 8 9 9-6 12 2h27l8-8 8 12 7-7 10 3h31l8-7 8 11 8-7 10 3" fill="none" stroke="#80a2cf" stroke-width="2" opacity=".85"/>
+    <rect x="126" y="485" width="706" height="13" rx="4" fill="#293b55"/><rect x="306" y="485" width="304" height="13" rx="4" fill="#55b9c2" opacity=".72"/>
+    <path d="M470 387v111" stroke="#fff" stroke-width="2"/>
+    <path d="m464 387 6-8 6 8z" fill="#fff"/>
+  </g>
+</svg>

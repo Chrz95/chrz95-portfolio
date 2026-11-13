@@ -65,6 +65,8 @@ Local LLM Literary Translator has a dedicated page at `/projects/local-llm-liter
 
 Folio, LinkDock, Form — Workout Studio, and Resonance have dedicated pages under `/projects/folio/`, `/projects/linkdock/`, `/projects/form-workout-studio/`, and `/projects/resonance/`. Their descriptions come from the four supplied READMEs. Their SVGs under `public/images/` are illustrative artwork, because screenshots were not supplied. Their GitHub URLs appear on both the project cards and detail pages.
 
+Cutline has a dedicated page at `/projects/cutline/`. Its features and limitations come from the supplied Cutline for Android README. The timeline SVG is illustrative artwork because no app screenshot was supplied. Add a verified project-specific GitHub or demo URL in `src/config/portfolio.ts` when one is available.
+
 The contact form opens the visitor's email application with a prefilled message. It does not submit data to a server or claim delivery. To receive messages directly inside the site, add a server-side form service and explain its data handling to visitors.
 
 ## Attach or replace the CV
