@@ -18,6 +18,7 @@ export interface Project {
   tags: string[];
   outcomes: string[];
   githubUrl?: string;
+  githubLabel?: string;
   demoUrl?: string;
   detailsUrl?: string;
 }

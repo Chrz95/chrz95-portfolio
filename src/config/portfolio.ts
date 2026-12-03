@@ -151,6 +151,9 @@ export const portfolio: PortfolioData = {
       imageAlt: 'Layovio showcase homepage with a workspace interface preview',
       tags: ['React', 'TypeScript'],
       outcomes: ['132 component APIs', '22 site templates'],
+      githubUrl: 'https://github.com/Chrz95/Layovio-Community-Edition-',
+      githubLabel: 'Community Edition',
+      demoUrl: 'https://layovio.vercel.app/',
       detailsUrl: '/projects/layovio/',
     },
     {

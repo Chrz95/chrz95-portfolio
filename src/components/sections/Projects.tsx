@@ -40,9 +40,9 @@ function ProjectCard({ project }: { project: Project }) {
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`${project.title} source on GitHub (opens in new tab)`}
+                  aria-label={`${project.title} ${project.githubLabel ?? 'source'} on GitHub (opens in new tab)`}
                 >
-                  <GitHubIcon fontSize="small" /> Code
+                  <GitHubIcon fontSize="small" /> {project.githubLabel ?? 'Code'}
                 </a>
               )}
               {project.demoUrl && (

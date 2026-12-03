@@ -136,9 +136,8 @@ export const projectDetails: Record<ProjectDetail['id'], ProjectDetail> = {
     closingTitle: 'Build from a stronger foundation.',
     closingText:
       'Explore the components, try the playgrounds, and browse the site templates in the live showcase.',
-    liveUrl: 'https://christos-component-studio-2026.computerchristos.chatgpt.site',
+    liveUrl: 'https://layovio.vercel.app/',
     liveLabel: 'Explore Layovio',
-    linkNote: 'The current showcase is privately shared and may require access.',
   },
   daytandem: {
     id: 'daytandem',

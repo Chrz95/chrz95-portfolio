@@ -142,7 +142,8 @@ export function ProductProject({ projectId, mode, onToggleMode }: ProductProject
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  View source on GitHub <span aria-hidden="true">↗</span>
+                  {projectId === 'layovio' ? 'Community Edition on GitHub' : 'View source on GitHub'}{' '}
+                  <span aria-hidden="true">↗</span>
                   <span className="srOnly"> (opens in new tab)</span>
                 </a>
               )}
