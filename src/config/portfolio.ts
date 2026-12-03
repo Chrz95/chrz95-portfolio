@@ -166,6 +166,7 @@ export const portfolio: PortfolioData = {
       imageAlt: 'Perfectly Average home screen with number tiles and a purple Play button',
       tags: ['Android', 'Puzzle game'],
       outcomes: ['100 levels across 20 chapters', 'Puzzle Lab, daily challenges & more'],
+      storeUrl: 'https://play.google.com/store/apps/details?id=com.chrz95.perfectlyaverage',
       detailsUrl: '/projects/perfectly-average/',
     },
     {

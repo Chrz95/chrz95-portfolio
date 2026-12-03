@@ -99,8 +99,10 @@
   line-height: 1.5;
   letter-spacing: -0.025em;
 }
-.gameHeroCopy .textLink {
-  display: inline-block;
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
   margin-top: 25px;
 }
 .heroScreens {

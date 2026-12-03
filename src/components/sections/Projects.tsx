@@ -33,7 +33,7 @@ function ProjectCard({ project }: { project: Project }) {
               <span key={tag}>{tag}</span>
             ))}
           </div>
-          {(project.githubUrl || project.demoUrl) && (
+          {(project.githubUrl || project.demoUrl || project.storeUrl) && (
             <div className={styles.projectLinks}>
               {project.githubUrl && (
                 <a
@@ -53,6 +53,16 @@ function ProjectCard({ project }: { project: Project }) {
                   aria-label={`${project.title} live demo (opens in new tab)`}
                 >
                   <OpenInNewRoundedIcon fontSize="small" /> Live demo
+                </a>
+              )}
+              {project.storeUrl && (
+                <a
+                  href={project.storeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${project.title} on Google Play (opens in new tab)`}
+                >
+                  <OpenInNewRoundedIcon fontSize="small" /> Google Play
                 </a>
               )}
             </div>

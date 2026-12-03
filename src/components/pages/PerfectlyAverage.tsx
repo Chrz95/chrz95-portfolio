@@ -2,6 +2,7 @@ import { Container } from '@/components/ui/Container';
 import { Footer } from '@/components/layout/Footer';
 import { Reveal } from '@/components/ui/Reveal';
 import { SubpageHeader } from './SubpageHeader';
+import { portfolio } from '@/config/portfolio';
 import type { ColorMode } from '@/hooks/useColorMode';
 import styles from './subpages.module.css';
 
@@ -76,6 +77,8 @@ const features = [
   },
 ] as const;
 
+const playStoreUrl = portfolio.projects.find((project) => project.id === 'perfectly-average')?.storeUrl;
+
 export function PerfectlyAverage({ mode, onToggleMode }: PageProps) {
   return (
     <>
@@ -107,9 +110,22 @@ export function PerfectlyAverage({ mode, onToggleMode }: PageProps) {
                   then discover new twists as you work toward the target. Simple rules lead to
                   clever solutions—and that lovely moment when everything clicks.
                 </p>
-                <a className={styles.textLink} href="#screenshots">
-                  Explore the game <span aria-hidden="true">↘</span>
-                </a>
+                <div className={styles.heroActions}>
+                  {playStoreUrl && (
+                    <a
+                      className={styles.textLink}
+                      href={playStoreUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Get it on Google Play <span aria-hidden="true">↗</span>
+                      <span className="srOnly"> (opens in new tab)</span>
+                    </a>
+                  )}
+                  <a className={styles.textLink} href="#screenshots">
+                    Explore the game <span aria-hidden="true">↘</span>
+                  </a>
+                </div>
               </div>
               <div
                 className={styles.heroScreens}

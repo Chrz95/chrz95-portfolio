@@ -20,6 +20,7 @@ export interface Project {
   githubUrl?: string;
   githubLabel?: string;
   demoUrl?: string;
+  storeUrl?: string;
   detailsUrl?: string;
 }
 
