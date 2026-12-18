@@ -15,6 +15,8 @@ export interface Project {
   description: string;
   image: string;
   imageAlt: string;
+  watchImage?: string;
+  privacyPolicy?: string;
   tags: string[];
   outcomes: string[];
   githubUrl?: string;

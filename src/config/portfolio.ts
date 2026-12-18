@@ -1,4 +1,13 @@
 import type { PortfolioData } from '@/types/portfolio';
+import perfectlyAveragePrivacy from '@/content/perfectlyAveragePrivacy.md?raw';
+import stasivoPrivacy from '@/content/stasivoPrivacy.md?raw';
+
+export const stasivoScreens = {
+  image: '/images/stasivo/phone-home.png',
+  watchImage: '/images/stasivo/wear-times.png',
+  imageAlt:
+    'Stasivo showing the next buses at Panteion University in Athens on an Android phone and a Wear OS watch',
+};
 
 /** Edit this file to update site copy, project links, skills and experience. */
 export const portfolio: PortfolioData = {
@@ -60,6 +69,18 @@ export const portfolio: PortfolioData = {
       imageAlt: 'Abstract teal tiles representing connected production workflows',
       tags: ['React', 'JavaScript', 'HTML & CSS'],
       outcomes: ['Operational workflow design', 'Responsive web applications'],
+    },
+    {
+      id: 'stasivo',
+      eyebrow: 'Independent app / Public transport',
+      title: 'Stasivo',
+      description:
+        'Check live bus arrivals in Athens, Thessaloniki, Patra and Chania. Save your stops and get a reminder on your phone or watch when your bus is close.',
+      ...stasivoScreens,
+      tags: ['Android', 'Wear OS', 'Java'],
+      outcomes: ['Live route maps and arrival alerts', 'Standalone watch app with optional sync'],
+      detailsUrl: '/projects/stasivo/',
+      privacyPolicy: stasivoPrivacy,
     },
     {
       id: 'folio',
@@ -168,6 +189,7 @@ export const portfolio: PortfolioData = {
       outcomes: ['100 levels across 20 chapters', 'Puzzle Lab, daily challenges & more'],
       storeUrl: 'https://play.google.com/store/apps/details?id=com.chrz95.perfectlyaverage',
       detailsUrl: '/projects/perfectly-average/',
+      privacyPolicy: perfectlyAveragePrivacy,
     },
     {
       id: 'local-llm-literary-translator',
@@ -221,3 +243,10 @@ export const portfolio: PortfolioData = {
     },
   ],
 };
+
+export const privacyPolicies = portfolio.projects.flatMap(
+  ({ id, title, detailsUrl, privacyPolicy }) =>
+    detailsUrl && privacyPolicy
+      ? [{ id, title, detailsUrl, href: `${detailsUrl}privacy-policy/`, source: privacyPolicy }]
+      : [],
+);

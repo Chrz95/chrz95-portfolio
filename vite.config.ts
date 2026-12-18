@@ -8,6 +8,10 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
+        stasivo: fileURLToPath(new URL('./projects/stasivo/index.html', import.meta.url)),
+        stasivoPrivacy: fileURLToPath(
+          new URL('./projects/stasivo/privacy-policy/index.html', import.meta.url),
+        ),
         perfectlyAverage: fileURLToPath(
           new URL('./projects/perfectly-average/index.html', import.meta.url),
         ),

@@ -6,6 +6,7 @@ import OpenInNewRoundedIcon from '@mui/icons-material/OpenInNewRounded';
 import { Section } from '@/components/ui/Section';
 import { SurfaceCard } from '@/components/ui/SurfaceCard';
 import { Reveal } from '@/components/ui/Reveal';
+import { DevicePreview } from '@/components/ui/DevicePreview';
 import { portfolio } from '@/config/portfolio';
 import type { Project } from '@/types/portfolio';
 import styles from './sections.module.css';
@@ -16,7 +17,16 @@ function ProjectCard({ project }: { project: Project }) {
   return (
     <SurfaceCard className={styles.projectCard}>
       <div className={styles.projectImage}>
-        <img src={project.image} alt={project.imageAlt} loading="lazy" />
+        {project.watchImage ? (
+          <DevicePreview
+            phone={project.image}
+            watch={project.watchImage}
+            alt={project.imageAlt}
+            lazy
+          />
+        ) : (
+          <img src={project.image} alt={project.imageAlt} loading="lazy" />
+        )}
       </div>
       <div className={styles.projectContent}>
         <span className={styles.smallLabel}>{project.eyebrow}</span>

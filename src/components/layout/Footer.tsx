@@ -1,5 +1,5 @@
 import { Container } from '@/components/ui/Container';
-import { portfolio } from '@/config/portfolio';
+import { portfolio, privacyPolicies } from '@/config/portfolio';
 import styles from './Footer.module.css';
 
 export function Footer() {
@@ -12,7 +12,11 @@ export function Footer() {
             <p>Software Engineer · Athens, Greece</p>
           </div>
           <div className={styles.links}>
-            <a href="/projects/perfectly-average/privacy-policy/">Perfectly Average privacy</a>
+            {privacyPolicies.map(({ title, href }) => (
+              <a key={href} href={href}>
+                {title} privacy
+              </a>
+            ))}
             {portfolio.socialLinks.map((link) => (
               <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
                 {link.label}

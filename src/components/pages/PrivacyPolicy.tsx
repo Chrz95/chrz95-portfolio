@@ -3,10 +3,11 @@ import { Container } from '@/components/ui/Container';
 import { Footer } from '@/components/layout/Footer';
 import { SubpageHeader } from './SubpageHeader';
 import type { ColorMode } from '@/hooks/useColorMode';
-import policySource from '@/content/perfectlyAveragePrivacy.md?raw';
+import type { privacyPolicies } from '@/config/portfolio';
 import styles from './subpages.module.css';
 
 interface PageProps {
+  policy: (typeof privacyPolicies)[number];
   mode: ColorMode;
   onToggleMode: () => void;
 }
@@ -27,14 +28,19 @@ function parsePolicy(source: string): Block[] {
     });
 }
 
-const blocks = parsePolicy(policySource);
-const inlinePattern = /(\*\*[^*]+\*\*|\[[^\]]+\]\(https?:\/\/[^)]+\))/g;
+const inlinePattern = /(\*\*[^*]+\*\*|\[[^\]]+\]\((?:https?:\/\/|mailto:)[^)]+\))/g;
 
 function renderInline(value: string) {
   return value.split(inlinePattern).map((part, index) => {
     if (part.startsWith('**') && part.endsWith('**'))
       return <strong key={index}>{part.slice(2, -2)}</strong>;
-    const link = /^\[([^\]]+)\]\((https?:\/\/[^)]+)\)$/.exec(part);
+    const link = /^\[([^\]]+)\]\(((?:https?:\/\/|mailto:)[^)]+)\)$/.exec(part);
+    if (link?.[2]?.startsWith('mailto:'))
+      return (
+        <a key={index} href={link[2]}>
+          {link[1]}
+        </a>
+      );
     if (link)
       return (
         <a key={index} href={link[2]} target="_blank" rel="noopener noreferrer">
@@ -46,7 +52,8 @@ function renderInline(value: string) {
   });
 }
 
-export function PrivacyPolicy({ mode, onToggleMode }: PageProps) {
+export function PrivacyPolicy({ policy, mode, onToggleMode }: PageProps) {
+  const blocks = parsePolicy(policy.source);
   return (
     <>
       <a className="skipLink" href="#main">
@@ -55,18 +62,18 @@ export function PrivacyPolicy({ mode, onToggleMode }: PageProps) {
       <SubpageHeader
         mode={mode}
         onToggleMode={onToggleMode}
-        backHref="/projects/perfectly-average/"
-        backLabel="← Perfectly Average"
+        backHref={policy.detailsUrl}
+        backLabel={`← ${policy.title}`}
       />
       <main id="main" className={styles.policyMain}>
         <Container>
           <div className={styles.policyIntro}>
-            <span className={styles.eyebrow}>PERFECTLY AVERAGE / LEGAL</span>
+            <span className={styles.eyebrow}>{policy.title.toUpperCase()} / LEGAL</span>
             <h1>{String(blocks[0]?.content ?? 'Privacy Policy')}</h1>
           </div>
           <article
             className={styles.policyArticle}
-            aria-label="Privacy Policy for Perfectly Average"
+            aria-label={`Privacy Policy for ${policy.title}`}
           >
             {blocks.slice(1).map((block, index) => {
               if (block.type === 'heading') return <h2 key={index}>{block.content}</h2>;

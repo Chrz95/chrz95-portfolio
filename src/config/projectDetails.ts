@@ -1,3 +1,5 @@
+import { stasivoScreens } from './portfolio';
+
 export interface ProjectFeature {
   title: string;
   description: string;
@@ -5,6 +7,7 @@ export interface ProjectFeature {
 
 export interface ProjectDetail {
   id:
+    | 'stasivo'
     | 'layovio'
     | 'daytandem'
     | 'local-llm-literary-translator'
@@ -19,6 +22,7 @@ export interface ProjectDetail {
   overview: string;
   image: string;
   imageAlt: string;
+  watchImage?: string;
   imageCaption: string;
   logo?: string;
   gallery?: { image: string; alt: string; caption: string }[];
@@ -33,6 +37,57 @@ export interface ProjectDetail {
 }
 
 export const projectDetails: Record<ProjectDetail['id'], ProjectDetail> = {
+  stasivo: {
+    id: 'stasivo',
+    category: 'INDEPENDENT APP / PUBLIC TRANSPORT',
+    title: 'Stasivo',
+    lead: 'When should you leave for the bus stop?',
+    overview:
+      'Stasivo puts the next arrivals for your usual stops on your phone and wrist. Follow a bus on the map or set an alert and put your phone away. The Android and Wear OS apps work independently in Athens, Thessaloniki, Patra and Chania.',
+    ...stasivoScreens,
+    imageCaption: 'The same stop on Android and Wear OS, with sample arrivals in Greek.',
+    technologies: ['Java', 'Android 11+', 'Wear OS 3+', 'Material 3', 'OpenStreetMap'],
+    facts: [
+      { value: '4 cities', label: 'with separate stops and profiles' },
+      { value: '2 languages', label: 'Greek and English' },
+      { value: '1–10 min', label: 'advance notice for arrival alerts' },
+    ],
+    features: [
+      {
+        title: 'Your regular journeys',
+        description:
+          'Group stops and lines into profiles for home, work or a weekly trip. Switch cities and your saved choices for that city are ready.',
+      },
+      {
+        title: 'The next bus',
+        description:
+          'See live predictions for each line. When predictions run out, a separate label shows the next scheduled departure from the start of the route.',
+      },
+      {
+        title: 'A moving map',
+        description:
+          'Pick a direction to see the route and its stops. Tap a bus to follow its reported position as the transit service sends updates.',
+      },
+      {
+        title: 'Two ways to get an alert',
+        description:
+          'Choose a reminder 1, 2, 5 or 10 minutes before arrival, or get a notification when a particular bus comes within a distance you set.',
+      },
+      {
+        title: 'A stop nearby',
+        description:
+          'Find stops within walking distance, check which lines serve them and open walking directions. You can also browse by line or enter a stop code without sharing your location.',
+      },
+      {
+        title: 'A glance at your wrist',
+        description:
+          'Pin favourite lines to a Wear OS Tile or add a widget to your phone. Transfer saved stops between paired devices whenever you choose.',
+      },
+    ],
+    closingTitle: 'You choose what to share.',
+    closingText:
+      'Stasivo works without an account. Live arrivals need an internet connection. Learn when the app shares location data and how to manage ads, transfers and backups.',
+  },
   cutline: {
     id: 'cutline',
     category: 'INDEPENDENT APP / ANDROID VIDEO EDITING',

@@ -13,10 +13,10 @@ A responsive software engineering portfolio built with React 19, TypeScript, Vit
 ├── src/
 │   ├── components/
 │   │   ├── layout/                  # Header, mobile navigation, footer
-│   │   ├── pages/                   # Project details and Perfectly Average policy
+│   │   ├── pages/                   # Project details and app privacy policies
 │   │   ├── sections/                # Hero, About, Skills, Projects, Experience, Contact
 │   │   └── ui/                      # Button, Card, Container, Section, Reveal
-│   ├── content/                    # Game description and privacy policy source
+│   ├── content/                    # Game description and app privacy policies
 │   ├── config/portfolio.ts          # Portfolio content and project cards
 │   ├── config/projectDetails.ts     # Product project page content
 │   ├── hooks/useColorMode.ts        # Theme preference and persistence
@@ -57,7 +57,11 @@ npm run preview
 
 Edit `src/config/portfolio.ts`. The Projects grid shows three entries per page; technology filters reset pagination to the first page. The `Project` interface has optional `githubUrl` and `demoUrl` fields. Add **verified, project-specific URLs** when code or a public demo becomes available; the buttons appear automatically. The professional client work in the CV has no public project URLs, so none are invented. Replace the project artwork under `public/images/` with actual screenshots if you have permission to share them; keep filenames or update the image paths in the config.
 
-Perfectly Average has a dedicated page at `/projects/perfectly-average/` with the six supplied screenshots. Its privacy policy is at `/projects/perfectly-average/privacy-policy/`. Edit `src/content/perfectlyAveragePrivacy.md` to update the policy; the page renders that file as structured content. The developer name and contact email were filled from this portfolio's existing details.
+Stasivo has a dedicated page at `/projects/stasivo/` and a policy at `/projects/stasivo/privacy-policy/`. The phone and watch screenshots in `public/images/stasivo/` show sample arrivals from Stasivo 2.0.2. Review `src/content/stasivoPrivacy.md` when the app’s location, backup, advertising or sync behaviour changes.
+
+Perfectly Average has a dedicated page at `/projects/perfectly-average/` with the six supplied screenshots. Its privacy policy is at `/projects/perfectly-average/privacy-policy/`. Edit `src/content/perfectlyAveragePrivacy.md` to update the policy.
+
+For another app policy, import its Markdown as raw text in `src/config/portfolio.ts` and set the project’s `privacyPolicy` and `detailsUrl` fields. The shared renderer and footer use these entries. Add a matching `privacy-policy/index.html` under the project and register it in `vite.config.ts` for direct visits on static hosts.
 
 Layovio and DayTandem have dedicated pages at `/projects/layovio/` and `/projects/daytandem/`. Their card summaries are in `src/config/portfolio.ts`; their longer descriptions, features, image captions, and existing Site links are in `src/config/projectDetails.ts`. Layovio's current showcase image and DayTandem's supplied logo live under `public/images/`. No privacy policy pages were added for these projects.
 

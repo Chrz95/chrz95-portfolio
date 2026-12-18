@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useLayoutEffect, useMemo } from 'react';
 import CssBaseline from '@mui/material/CssBaseline';
 import { ThemeProvider } from '@mui/material/styles';
 import { Header } from '@/components/layout/Header';
@@ -12,6 +12,7 @@ import { Contact } from '@/components/sections/Contact';
 import { PerfectlyAverage } from '@/components/pages/PerfectlyAverage';
 import { PrivacyPolicy } from '@/components/pages/PrivacyPolicy';
 import { ProductProject } from '@/components/pages/ProductProject';
+import { privacyPolicies } from '@/config/portfolio';
 import { projectDetails, type ProjectDetail } from '@/config/projectDetails';
 import { useColorMode } from '@/hooks/useColorMode';
 import { createPortfolioTheme } from '@/theme/theme';
@@ -19,16 +20,23 @@ import { createPortfolioTheme } from '@/theme/theme';
 export default function App() {
   const { mode, toggleMode } = useColorMode();
   const theme = useMemo(() => createPortfolioTheme(mode), [mode]);
-  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  const path = window.location.pathname.replace(/\/index\.html$/, '').replace(/\/+$/, '');
+  const policy = privacyPolicies.find(({ href }) => href === `${path}/`);
   const productProjectId = (Object.keys(projectDetails) as ProjectDetail['id'][]).find(
     (id) => path === `/projects/${id}`,
   );
 
-  if (path === '/projects/perfectly-average/privacy-policy') {
+  // On direct visits the browser can look for the fragment before React mounts its target.
+  useLayoutEffect(() => {
+    const target = window.location.hash.slice(1);
+    if (target) document.getElementById(target)?.scrollIntoView({ behavior: 'instant' });
+  }, []);
+
+  if (policy) {
     return (
       <ThemeProvider theme={theme}>
         <CssBaseline />
-        <PrivacyPolicy mode={mode} onToggleMode={toggleMode} />
+        <PrivacyPolicy policy={policy} mode={mode} onToggleMode={toggleMode} />
       </ThemeProvider>
     );
   }

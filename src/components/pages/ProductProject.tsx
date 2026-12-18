@@ -3,7 +3,8 @@ import { Footer } from '@/components/layout/Footer';
 import { Reveal } from '@/components/ui/Reveal';
 import { SubpageHeader } from './SubpageHeader';
 import { projectDetails, type ProjectDetail } from '@/config/projectDetails';
-import { portfolio } from '@/config/portfolio';
+import { portfolio, privacyPolicies } from '@/config/portfolio';
+import { DevicePreview } from '@/components/ui/DevicePreview';
 import type { ColorMode } from '@/hooks/useColorMode';
 import styles from './productPages.module.css';
 
@@ -15,6 +16,7 @@ interface ProductProjectProps {
 
 export function ProductProject({ projectId, mode, onToggleMode }: ProductProjectProps) {
   const project = projectDetails[projectId];
+  const policy = privacyPolicies.find(({ id }) => id === projectId);
   const githubUrl = portfolio.projects.find((item) => item.id === projectId)?.githubUrl;
   return (
     <>
@@ -54,7 +56,15 @@ export function ProductProject({ projectId, mode, onToggleMode }: ProductProject
               <figure
                 className={`${styles.heroVisual} ${project.logo ? styles.withLogo : ''} ${project.gallery ? styles.appScreenshot : ''}`}
               >
-                <img className={styles.heroImage} src={project.image} alt={project.imageAlt} />
+                {project.watchImage ? (
+                  <DevicePreview
+                    phone={project.image}
+                    watch={project.watchImage}
+                    alt={project.imageAlt}
+                  />
+                ) : (
+                  <img className={styles.heroImage} src={project.image} alt={project.imageAlt} />
+                )}
                 {project.logo && (
                   <img className={styles.productLogo} src={project.logo} alt="DayTandem logo" />
                 )}
@@ -124,6 +134,11 @@ export function ProductProject({ projectId, mode, onToggleMode }: ProductProject
               </span>
               <h2 id="closing-title">{project.closingTitle}</h2>
               <p>{project.closingText}</p>
+              {policy && (
+                <a className={styles.visitLink} href={policy.href}>
+                  Read the privacy policy <span aria-hidden="true">↗</span>
+                </a>
+              )}
               {project.liveUrl && project.liveLabel && (
                 <a
                   className={styles.visitLink}
