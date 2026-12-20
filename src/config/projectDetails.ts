@@ -1,4 +1,4 @@
-import { stasivoScreens } from './portfolio';
+import { stasivoScreens, streamShelfArtwork } from './portfolio';
 
 export interface ProjectFeature {
   title: string;
@@ -8,6 +8,7 @@ export interface ProjectFeature {
 export interface ProjectDetail {
   id:
     | 'stasivo'
+    | 'streamshelf'
     | 'layovio'
     | 'daytandem'
     | 'local-llm-literary-translator'
@@ -37,6 +38,57 @@ export interface ProjectDetail {
 }
 
 export const projectDetails: Record<ProjectDetail['id'], ProjectDetail> = {
+  streamshelf: {
+    id: 'streamshelf',
+    category: 'INDEPENDENT APP / PERSONAL MEDIA',
+    title: 'StreamShelf',
+    lead: 'Your media library, wherever you keep it.',
+    overview:
+      'StreamShelf turns folders on a phone, a home server or Google Drive into a browsable library. Start a film on your tablet, cast it to the living room TV or download it before a trip.',
+    ...streamShelfArtwork,
+    imageCaption: 'StreamShelf · illustrated media collection',
+    technologies: ['Kotlin', 'Jetpack Compose', 'Media3', 'LibVLC', 'FFmpeg'],
+    facts: [
+      { value: 'Android 8+', label: 'phones and tablets' },
+      { value: '5 sources', label: 'SFTP, FTP, SMB, WebDAV and Google Drive' },
+      { value: '3 ways to cast', label: 'Chromecast, AirPlay and DLNA' },
+    ],
+    features: [
+      {
+        title: 'Choose your folders',
+        description:
+          'Browse a source directly or select the folders to scan in the background. Each server and device folder keeps its own library.',
+      },
+      {
+        title: 'Find the right episode',
+        description:
+          'Group episodes by season and pick up where you stopped. Use artwork and descriptions from your folders or match a title with The Movie Database.',
+      },
+      {
+        title: 'Build a listening queue',
+        description:
+          'Browse albums and artists, queue songs across sources and keep listening with the screen locked. Set a sleep timer for the end of the day.',
+      },
+      {
+        title: 'Keep playback moving',
+        description:
+          'The player buffers SFTP video ahead and retries interrupted reads. For difficult HEVC files, it can switch to software decoding on the phone.',
+      },
+      {
+        title: 'Watch on a bigger screen',
+        description:
+          'Send media to a compatible receiver. If Chromecast rejects the original format, the phone can prepare a compatible stream while preserving the original file.',
+      },
+      {
+        title: 'Take a copy offline',
+        description:
+          'Download a video with its audio tracks and matching subtitles. When you reconnect, choose between your saved copy and the original stream.',
+      },
+    ],
+    closingTitle: 'What happens when you press play?',
+    closingText:
+      'See what StreamShelf stores on your device, which services receive requests and how to manage downloads, credentials and backups.',
+  },
   stasivo: {
     id: 'stasivo',
     category: 'INDEPENDENT APP / PUBLIC TRANSPORT',

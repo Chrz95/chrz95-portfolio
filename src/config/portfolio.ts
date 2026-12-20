@@ -1,6 +1,12 @@
 import type { PortfolioData } from '@/types/portfolio';
 import perfectlyAveragePrivacy from '@/content/perfectlyAveragePrivacy.md?raw';
 import stasivoPrivacy from '@/content/stasivoPrivacy.md?raw';
+import streamShelfPrivacy from '@/content/streamShelfPrivacy.md?raw';
+
+export const streamShelfArtwork = {
+  image: '/images/streamshelf.svg',
+  imageAlt: 'Illustration of the StreamShelf play icon between a landscape photo and a record',
+};
 
 export const stasivoScreens = {
   image: '/images/stasivo/phone-home.png',
@@ -81,6 +87,18 @@ export const portfolio: PortfolioData = {
       outcomes: ['Live route maps and arrival alerts', 'Standalone watch app with optional sync'],
       detailsUrl: '/projects/stasivo/',
       privacyPolicy: stasivoPrivacy,
+    },
+    {
+      id: 'streamshelf',
+      eyebrow: 'Independent app / Personal media',
+      title: 'StreamShelf',
+      description:
+        'Browse photos, play music and watch videos from your Android device, home server or Google Drive. Cast to a TV or save a copy for later.',
+      ...streamShelfArtwork,
+      tags: ['Android', 'Kotlin', 'Jetpack Compose', 'FFmpeg'],
+      outcomes: ['Five remote source types', 'Offline playback and TV casting'],
+      detailsUrl: '/projects/streamshelf/',
+      privacyPolicy: streamShelfPrivacy,
     },
     {
       id: 'folio',

@@ -55,6 +55,8 @@ npm run preview
 
 ## Update content
 
+StreamShelf has a project page at `/projects/streamshelf/` and a policy at `/projects/streamshelf/privacy-policy/`. The artwork in `public/images/streamshelf.svg` is an illustration. Review `src/content/streamShelfPrivacy.md` against the release configuration when media services, backups, casting or ads change.
+
 Edit `src/config/portfolio.ts`. The Projects grid shows three entries per page; technology filters reset pagination to the first page. The `Project` interface has optional `githubUrl` and `demoUrl` fields. Add **verified, project-specific URLs** when code or a public demo becomes available; the buttons appear automatically. The professional client work in the CV has no public project URLs, so none are invented. Replace the project artwork under `public/images/` with actual screenshots if you have permission to share them; keep filenames or update the image paths in the config.
 
 Stasivo has a dedicated page at `/projects/stasivo/` and a policy at `/projects/stasivo/privacy-policy/`. The phone and watch screenshots in `public/images/stasivo/` show sample arrivals from Stasivo 2.0.2. Review `src/content/stasivoPrivacy.md` when the app’s location, backup, advertising or sync behaviour changes.

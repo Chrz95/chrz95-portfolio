@@ -18,8 +18,11 @@
   align-items: center;
   gap: clamp(40px, 6vw, 90px);
 }
+.heroCopy {
+  container-type: inline-size;
+}
 .heroCopy h1 {
-  font-size: clamp(4.5rem, 8vw, 8rem);
+  font-size: min(16cqw, clamp(4.5rem, 8vw, 8rem));
   line-height: 1;
   letter-spacing: -0.08em;
   margin: 24px 0 20px;
@@ -272,7 +275,7 @@
     padding: 68px 0 78px;
   }
   .heroCopy h1 {
-    font-size: clamp(4rem, 15vw, 6rem);
+    font-size: min(16cqw, clamp(4rem, 15vw, 6rem));
   }
   .factsGrid,
   .featureGrid {
